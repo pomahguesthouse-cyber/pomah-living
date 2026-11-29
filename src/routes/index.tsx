@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchPublishedSlides } from "@/services/admin-service";
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Hammer, Search, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyShowcase } from "@/components/case-study-showcase";
 import { caseStudies } from "@/lib/case-studies";
@@ -14,17 +14,17 @@ import thirdHouse from "@/assets/rumah-ngaliyan.webp.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pomah Living — Hitung batas tawar rumah lelang" },
+      { title: "Pomah Living — Dari rumah lelang menjadi hunian siap KPR" },
       {
         name: "description",
         content:
-          "Perkirakan biaya renovasi dan laba jual kembali rumah lelang dalam satu simulasi. Coba tiga rumah contoh di Bodetabek tanpa login.",
+          "Platform terintegrasi untuk menemukan rumah lelang/agunan, menghitung modal dan pembiayaan, mengelola renovasi, lalu menjual kembali melalui KPR BTN. Coba proyek contoh tanpa login.",
       },
-      { property: "og:title", content: "Pomah Living — Hitung batas tawar sebelum ikut lelang" },
+      { property: "og:title", content: "Pomah Living — Dari rumah lelang menjadi hunian siap KPR" },
       {
         property: "og:description",
         content:
-          "Nilai rumah lelang, biaya renovasi, dan potensi laba sebelum mengajukan penawaran.",
+          "Temukan aset lelang, hitung modal dan pembiayaan, kelola renovasi, lalu jual kembali dengan KPR BTN.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -78,6 +78,36 @@ const heroSlides = [
     action: "Lihat proyek demo",
     href: "/proyek/$id" as const,
     alt: "Ilustrasi rumah untuk perencanaan proyek flipping",
+  },
+];
+
+const platformPillars = [
+  {
+    icon: Search,
+    title: "Cari",
+    description:
+      "Telusuri katalog rumah lelang/agunan atau tempel tautan lelang BTN/DJKN, lengkap dengan lokasi, luas, dan status kepemilikan.",
+    action: "Buka katalog aset",
+    to: "/pilih-aset" as const,
+    search: undefined,
+  },
+  {
+    icon: Wallet,
+    title: "Biayai",
+    description:
+      "Hitung total modal, biaya perolehan dan pendanaan, batas tawar, serta skenario laba sebelum menawar.",
+    action: "Lihat simulasi modal",
+    to: "/proyek/$id" as const,
+    search: { tab: "analysis" as const },
+  },
+  {
+    icon: Hammer,
+    title: "Kelola & jual",
+    description:
+      "Susun RAB, pantau renovasi hingga siap huni, lalu pasarkan kepada pembeli rumah dengan KPR BTN.",
+    action: "Lihat proyek demo",
+    to: "/proyek/$id" as const,
+    search: { tab: "rab" as const },
   },
 ];
 
@@ -216,7 +246,7 @@ function Index() {
             className="min-h-12 rounded-full bg-white px-6 py-3 text-sm font-semibold tracking-tight text-slate-950 shadow-xl ring-2 ring-white/80 transition-colors hover:bg-emerald-50 hover:shadow-emerald-900/30 focus-visible:ring-4 focus-visible:ring-emerald-300 sm:min-h-14 sm:px-8 sm:text-base"
           >
             <Link to="/pilih-aset">
-              Start Flipping
+              Mulai Flipping
               <ArrowRight className="ml-3 size-6" aria-hidden="true" />
             </Link>
           </Button>
@@ -278,6 +308,37 @@ function Index() {
           Mulai dengan tautan lelang BTN/DJKN atau masukkan data aset sendiri.
         </p>
       </div>
+      <section className="page-container pt-12 sm:pt-16" aria-labelledby="platform-title">
+        <p className="eyebrow text-brand">Platform flipping rumah lelang</p>
+        <h2 id="platform-title" className="section-title mt-3 max-w-2xl">
+          Dari rumah lelang menjadi hunian siap KPR.
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
+          Temukan aset lelang/agunan, hitung modal dan pembiayaan, kelola renovasi, lalu jual
+          kembali kepada pembeli rumah melalui KPR BTN, dalam satu alur.
+        </p>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+          {platformPillars.map(({ icon: Icon, title, description, action, to, search }) => (
+            <li
+              key={title}
+              className="flex flex-col rounded-2xl border border-border bg-card p-5 sm:p-6"
+            >
+              <span className="grid size-11 place-items-center rounded-full bg-brand-soft text-brand-deep">
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-base font-semibold">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+              <Link
+                to={to}
+                {...(to === "/proyek/$id" ? { params: { id: "demo" }, search } : {})}
+                className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-brand hover:underline"
+              >
+                {action} <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="page-container py-14 sm:py-16">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
