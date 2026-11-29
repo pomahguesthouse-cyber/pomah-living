@@ -44,13 +44,13 @@ export const Route = createFileRoute("/pilih-aset")({
       {
         name: "description",
         content:
-          "Pilih rumah contoh Cibinong, Sawangan, atau Jatiasih di Bodetabek untuk menghitung batas tawar lelang dan biaya renovasi.",
+          "Pilih rumah lelang/agunan dari katalog atau tempel tautan lelang BTN/DJKN, lalu hitung batas tawar, modal, dan biaya renovasinya.",
       },
       { property: "og:title", content: "Pilih aset simulasi — Pomah Living" },
       {
         property: "og:description",
         content:
-          "Tiga rumah contoh di Bodetabek dengan nilai limit dan status pemeriksaan untuk simulasi lelang.",
+          "Katalog rumah lelang/agunan dan rumah contoh di Bodetabek untuk dianalisis: lokasi, luas, status kepemilikan, dan nilai limit.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -185,11 +185,13 @@ function SelectAsset() {
         <p className="eyebrow text-brand">Tahap setelah survei</p>
         <h2 className="mt-2 text-xl font-semibold">Checklist Hasil Survei</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Setelah survei lapangan, isi pemeriksaan legalitas, bangunan, akses tol, stasiun,
-          dan potensi investasi. Bisa menyimpan draft saat survei melalui HP.
+          Setelah survei lapangan, isi pemeriksaan legalitas, bangunan, akses tol, stasiun, dan
+          potensi investasi. Bisa menyimpan draft saat survei melalui HP.
         </p>
         <Button asChild className="mt-4">
-          <a href="/checklist-survei?propertyId=demo">Isi checklist survei demo <ArrowRight /></a>
+          <a href="/checklist-survei?propertyId=demo">
+            Isi checklist survei demo <ArrowRight />
+          </a>
         </Button>
       </section>
       <section
