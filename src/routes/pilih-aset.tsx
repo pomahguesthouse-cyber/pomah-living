@@ -432,7 +432,7 @@ function SelectAsset() {
                   </dl>
                   <Button asChild variant="outline" className="mt-6 h-11 w-full justify-between">
                     <Link to="/analisis/$assetId" params={{ assetId: property.id }}>
-                      Analisis aset ini
+                      Analisis cepat aset ini
                       <ArrowUpRight />
                     </Link>
                   </Button>

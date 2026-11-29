@@ -23,8 +23,8 @@ export const wizardSteps = [
   {
     // RAB dan skenario laba dihitung sebelum menawar, karena batas tawar bergantung padanya.
     id: "feasibility",
-    title: "Analisis aset",
-    detail: "Kondisi, harga jual, risiko, RAB dan skenario laba sebelum menawar",
+    title: "Analisis lengkap",
+    detail: "Survei, harga jual, risiko, RAB rinci dan skenario laba sebelum menawar",
     tabs: ["asset", "market", "risks", "rab", "scenarios"],
   },
   {
