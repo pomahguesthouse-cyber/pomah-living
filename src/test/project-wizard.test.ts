@@ -83,20 +83,49 @@ describe("Automatic step status", () => {
     expect(feasibility?.checks.find((check) => check.id === "risks")?.detail).toBe(
       "5 dari 5 belum diverifikasi",
     );
-    expect(acquisition?.status).toBe("done");
+    // Akuisisi lolos semua cek, tetapi menunggu tahap analisis selesai.
+    expect(acquisition?.status).toBe("waiting");
+    expect(acquisition?.waitingFor).toBe("feasibility");
+    expect(acquisition?.passed).toBe(acquisition?.checks.length);
+    expect(sale?.status).toBe("waiting");
     expect(renovation?.checks.find((check) => check.id === "timeline")?.ok).toBe(false);
     expect(feasibility?.checks.find((check) => check.id === "profit")?.ok).toBe(true);
     expect(sale?.checks.map((check) => check.id)).toEqual(["selling"]);
   });
 
-  it("marks every step ready once checks, risks and dates are complete", () => {
+  it("keeps later steps waiting while the analysis step is incomplete", () => {
     // Skenario pesimis proyek contoh masih rugi, jadi tahap analisis belum lengkap.
     expect(evaluateWizard(ready()).map((step) => step.status)).toEqual([
       "todo",
+      "waiting",
+      "waiting",
+      "waiting",
+    ]);
+  });
+
+  it("marks every step ready once all steps are complete in order", () => {
+    const project = ready();
+    const safer = {
+      ...project,
+      scenarios: project.scenarios.map((scenario, index) =>
+        index === 0 ? { ...scenario, sale: 520_000_000 } : scenario,
+      ) as typeof project.scenarios,
+    };
+    expect(evaluateWizard(safer).map((step) => step.status)).toEqual([
+      "done",
       "done",
       "done",
       "done",
     ]);
+  });
+
+  it("still flags critical findings in a later step while waiting", () => {
+    const project = fresh();
+    const [, acquisition] = evaluateWizard({
+      ...project,
+      finance: { ...project.finance, purchase: 100_000_000 },
+    });
+    expect(acquisition?.status).toBe("attention");
   });
 
   it("flags acquisition for attention when the purchase price is below the limit", () => {

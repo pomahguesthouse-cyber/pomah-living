@@ -167,21 +167,30 @@ function RootComponent() {
                   <ArrowUpRight className="hidden sm:block" />
                 </Link>
               </Button>
-              {ready && (session ? (
-                <AccountMenu
-                  key={session.user.id}
-                  active={pathname === "/profil" || pathname === "/akun/edit"}
-                />
-              ) : (
-                <Button
-                  asChild
-                  variant="nav"
-                  data-active={pathname === "/auth"}
-                  className="px-2 text-xs sm:px-4 sm:text-sm"
-                >
-                  <Link to="/auth">Masuk</Link>
-                </Button>
-              ))}
+              <Button
+                asChild
+                variant="nav"
+                data-active={pathname.startsWith("/academy")}
+                className="px-2 text-xs sm:px-4 sm:text-sm"
+              >
+                <Link to="/academy">Academy</Link>
+              </Button>
+              {ready &&
+                (session ? (
+                  <AccountMenu
+                    key={session.user.id}
+                    active={pathname === "/profil" || pathname === "/akun/edit"}
+                  />
+                ) : (
+                  <Button
+                    asChild
+                    variant="nav"
+                    data-active={pathname === "/auth"}
+                    className="px-2 text-xs sm:px-4 sm:text-sm"
+                  >
+                    <Link to="/auth">Masuk</Link>
+                  </Button>
+                ))}
             </nav>
             <span className="hidden items-center gap-2 border-l border-border pl-6 text-xs text-muted-foreground lg:flex">
               <FlaskConical className="size-4 text-brand" />
