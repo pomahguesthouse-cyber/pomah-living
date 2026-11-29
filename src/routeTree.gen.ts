@@ -15,7 +15,6 @@ import { Route as AcademyRouteImport } from './routes/academy'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AsetBaruRouteImport } from './routes/aset-baru'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as ChecklistSurveiRouteImport } from './routes/checklist-survei'
 import { Route as PilihAsetRouteImport } from './routes/pilih-aset'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedProyekSayaRouteImport } from './routes/_authenticated/proyek-saya'
@@ -50,11 +49,6 @@ const AsetBaruRoute = AsetBaruRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChecklistSurveiRoute = ChecklistSurveiRouteImport.update({
-  id: '/checklist-survei',
-  path: '/checklist-survei',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PilihAsetRoute = PilihAsetRouteImport.update({
@@ -94,7 +88,6 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/aset-baru': typeof AsetBaruRoute
   '/auth': typeof AuthRoute
-  '/checklist-survei': typeof ChecklistSurveiRoute
   '/pilih-aset': typeof PilihAsetRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/proyek-saya': typeof AuthenticatedProyekSayaRoute
@@ -108,7 +101,6 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/aset-baru': typeof AsetBaruRoute
   '/auth': typeof AuthRoute
-  '/checklist-survei': typeof ChecklistSurveiRoute
   '/pilih-aset': typeof PilihAsetRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/proyek-saya': typeof AuthenticatedProyekSayaRoute
@@ -124,7 +116,6 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/aset-baru': typeof AsetBaruRoute
   '/auth': typeof AuthRoute
-  '/checklist-survei': typeof ChecklistSurveiRoute
   '/pilih-aset': typeof PilihAsetRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/proyek-saya': typeof AuthenticatedProyekSayaRoute
@@ -140,7 +131,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aset-baru'
     | '/auth'
-    | '/checklist-survei'
     | '/pilih-aset'
     | '/profil'
     | '/proyek-saya'
@@ -154,7 +144,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aset-baru'
     | '/auth'
-    | '/checklist-survei'
     | '/pilih-aset'
     | '/profil'
     | '/proyek-saya'
@@ -169,7 +158,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aset-baru'
     | '/auth'
-    | '/checklist-survei'
     | '/pilih-aset'
     | '/_authenticated/profil'
     | '/_authenticated/proyek-saya'
@@ -185,7 +173,6 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AsetBaruRoute: typeof AsetBaruRoute
   AuthRoute: typeof AuthRoute
-  ChecklistSurveiRoute: typeof ChecklistSurveiRoute
   PilihAsetRoute: typeof PilihAsetRoute
   AnalisisAssetIdRoute: typeof AnalisisAssetIdRoute
   ProyekIdRoute: typeof ProyekIdRoute
@@ -233,13 +220,6 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checklist-survei': {
-      id: '/checklist-survei'
-      path: '/checklist-survei'
-      fullPath: '/checklist-survei'
-      preLoaderRoute: typeof ChecklistSurveiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pilih-aset': {
@@ -309,7 +289,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AsetBaruRoute: AsetBaruRoute,
   AuthRoute: AuthRoute,
-  ChecklistSurveiRoute: ChecklistSurveiRoute,
   PilihAsetRoute: PilihAsetRoute,
   AnalisisAssetIdRoute: AnalisisAssetIdRoute,
   ProyekIdRoute: ProyekIdRoute,

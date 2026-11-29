@@ -185,13 +185,13 @@ function SelectAsset() {
         <p className="eyebrow text-brand">Tahap setelah survei</p>
         <h2 className="mt-2 text-xl font-semibold">Checklist Hasil Survei</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Setelah survei lapangan, isi pemeriksaan legalitas, bangunan, akses tol, stasiun, dan
-          potensi investasi. Bisa menyimpan draft saat survei melalui HP.
+          Setelah survei lapangan, isi checklist di tab Kondisi aset pada proyek: lingkungan, akses
+          jalan, air bersih, keunggulan lokasi, dan risiko. Bisa diisi langsung dari HP saat survei.
         </p>
         <Button asChild className="mt-4">
-          <a href="/checklist-survei?propertyId=demo">
-            Isi checklist survei demo <ArrowRight />
-          </a>
+          <Link to="/proyek/$id" params={{ id: "demo" }} search={{ tab: "asset" }}>
+            Lihat checklist di proyek demo <ArrowRight />
+          </Link>
         </Button>
       </section>
       <section

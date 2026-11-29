@@ -19,7 +19,8 @@ export function PrepurchaseChecklist({ survey, onChange, children, photos }: { s
     { title: "Legalitas dan penguasaan aset", matches: (row: Criterion) => row.category === "Kelayakan dasar" && /legal|sertifikat|penghuni|sengketa/i.test(row.label) },
     { title: "Risiko properti", matches: (row: Criterion) => row.category === "Risiko" },
   ];
-  const grouped = groups.map((group, index) => ({ ...group, rows: current.criteria.filter(row => groups.findIndex(candidate => candidate.matches(row)) === index) }));
+  // Kelompok tanpa kriteria (mis. belum diatur Super Admin) tidak ditampilkan agar tidak muncul "0/0".
+  const grouped = groups.map((group, index) => ({ ...group, rows: current.criteria.filter(row => groups.findIndex(candidate => candidate.matches(row)) === index) })).filter(group => group.rows.length > 0);
   return <div className="space-y-3">
     <details open className="rounded-lg border border-border bg-card p-3">
       <summary className="cursor-pointer text-sm font-semibold">2. Hasil survei lapangan</summary>

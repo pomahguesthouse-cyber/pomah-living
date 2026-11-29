@@ -90,12 +90,15 @@ export type StepCheck = {
   detail?: string;
   tab: ProjectTab;
 };
-export type StepStatus = "done" | "todo" | "attention";
+/** "waiting": tahap sebelumnya belum siap, jadi tahap ini belum dinilai siap atau belum. */
+export type StepStatus = "done" | "todo" | "attention" | "waiting";
 export type StepEvaluation = {
   id: WizardStepId;
   status: StepStatus;
   checks: StepCheck[];
   passed: number;
+  /** Tahap sebelumnya yang belum siap, bila status "waiting". */
+  waitingFor?: WizardStepId;
 };
 
 function scenarioProfit(project: FlippingProject, index: number) {
@@ -259,6 +262,20 @@ export function evaluateStep(step: WizardStepId, project: FlippingProject): Step
   return { id: step, status, checks, passed };
 }
 
+/**
+ * Status seluruh tahap secara berurutan: selama satu tahap belum siap, tahap sesudahnya
+ * berstatus "waiting" (kecuali ada temuan kritis yang tetap perlu perhatian), agar angka
+ * bawaan tidak membuat tahap akhir tampak siap lebih dulu.
+ */
 export function evaluateWizard(project: FlippingProject): StepEvaluation[] {
-  return wizardSteps.map((step) => evaluateStep(step.id, project));
+  let blocker: WizardStepId | undefined;
+  return wizardSteps.map((step) => {
+    const evaluation = evaluateStep(step.id, project);
+    const result: StepEvaluation =
+      blocker && evaluation.status !== "attention"
+        ? { ...evaluation, status: "waiting", waitingFor: blocker }
+        : evaluation;
+    if (!blocker && evaluation.status !== "done") blocker = step.id;
+    return result;
+  });
 }
