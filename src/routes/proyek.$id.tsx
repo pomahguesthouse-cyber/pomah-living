@@ -29,6 +29,7 @@ import { AssetAnalysis } from "@/components/asset-analysis";
 import { ProjectPricing } from "@/components/project-pricing";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { RenovationActuals, SaleActuals } from "@/components/project-actuals";
 import {
   FinanceEditor,
   RabEditor,
@@ -655,6 +656,12 @@ function ProjectPage() {
                   onChange={update}
                   groups={["Penjualan & cadangan"]}
                 />
+              </TabsContent>
+              <TabsContent forceMount value="costs" className="project-tab mt-6">
+                <RenovationActuals project={project} onChange={update} />
+              </TabsContent>
+              <TabsContent forceMount value="sold" className="project-tab mt-6">
+                <SaleActuals project={project} onChange={update} />
               </TabsContent>
               <TabsContent forceMount value="scenarios" className="project-tab mt-6">
                 <ScenarioEditor project={project} onChange={update} />

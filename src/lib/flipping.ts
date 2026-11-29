@@ -81,6 +81,30 @@ export const financeSchema = z.object({
   sellerFixed: amount,
   sale: amount,
 });
+export const buyerFinancingOptions = [
+  "KPR BTN",
+  "KPR bank lain",
+  "Tunai bertahap",
+  "Tunai keras",
+] as const;
+export const saleActualSchema = z.object({
+  /** Harga yang dipasang saat dipasarkan. */
+  listPrice: amount,
+  listedDate: text,
+  /** Harga transaksi akhir; 0 berarti belum terjual. */
+  soldPrice: amount,
+  soldDate: text,
+  financing: z.enum(buyerFinancingOptions).or(z.literal("")),
+});
+export type SaleActual = z.infer<typeof saleActualSchema>;
+export const emptySaleActual: SaleActual = {
+  listPrice: 0,
+  listedDate: "",
+  soldPrice: 0,
+  soldDate: "",
+  financing: "",
+};
+
 export const flippingSchema = z.object({
   version: z.literal(1),
   // Asal proyek: slug properti katalog yang dianalisis, untuk mencegah proyek ganda.
@@ -121,6 +145,8 @@ export const flippingSchema = z.object({
         volume: amount,
         unit: text,
         price: amount,
+        /** Biaya aktual pekerjaan ini (Rp total), diisi saat renovasi berjalan. */
+        actual: amount.optional(),
       }),
     )
     .max(200),
@@ -147,6 +173,8 @@ export const flippingSchema = z.object({
     .length(3),
   // Pembanding harga jual dan diskon negosiasi; opsional agar proyek lama tetap terbaca.
   pricing: pricingSchema.optional(),
+  // Hasil penjualan nyata; opsional agar proyek lama tetap terbaca.
+  saleActual: saleActualSchema.optional(),
 });
 export type FlippingProject = z.infer<typeof flippingSchema>;
 export type Finance = FlippingProject["finance"];
