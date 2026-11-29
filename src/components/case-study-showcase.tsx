@@ -8,6 +8,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { caseStudyResult, type CaseStudy } from "@/lib/case-studies";
+import { calculateMortgage, defaultMortgage } from "@/lib/simulation";
 
 const juta = (value: number) =>
   `Rp${new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 }).format(value / 1_000_000)} jt`;
@@ -54,6 +55,7 @@ export function CaseStudyShowcase({ study }: { study: CaseStudy }) {
       highlight: true,
     },
   ];
+  const mortgage = calculateMortgage(study.figures.sale);
   const photoCount = study.photos.length;
   return (
     <section
@@ -155,6 +157,20 @@ export function CaseStudyShowcase({ study }: { study: CaseStudy }) {
             Laba kotor = harga jual − (harga {study.inProgress ? "perolehan" : "beli"} + renovasi),
             sebelum pajak dan biaya transaksi.
           </p>
+          <div className="mt-4 rounded-xl bg-brand-soft px-4 py-3">
+            <p className="text-xs text-brand-deep">
+              Untuk pembeli dengan KPR BTN, cicilan mulai sekitar
+            </p>
+            <p className="mt-0.5 text-lg font-semibold text-brand-deep">
+              {juta(mortgage.monthlyPayment)}/bulan
+            </p>
+            <p className="mt-1 text-[11px] leading-4 text-brand-deep/80">
+              Asumsi uang muka {Math.round(defaultMortgage.downPaymentRate * 100)}%, tenor{" "}
+              {defaultMortgage.years} tahun, bunga{" "}
+              {defaultMortgage.annualRatePercent.toLocaleString("id-ID")}% per tahun · penghasilan
+              minimal sekitar {juta(mortgage.minimumIncome)}/bulan.
+            </p>
+          </div>
 
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="Pekerjaan renovasi">
             {study.works.map((work) => (

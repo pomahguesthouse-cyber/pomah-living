@@ -4,6 +4,7 @@ import { DateInput } from "@/components/date-input";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormattedNumberInput } from "@/components/formatted-number-input";
+import { KprSimulator } from "@/components/kpr-simulator";
 import { cibinongComparables } from "@/lib/cibinong-comparables";
 import type { FlippingProject } from "@/lib/flipping";
 import {
@@ -415,6 +416,7 @@ export function ProjectPricing({ project, demo, onChange }: Props) {
       </div>
 
       <PriceSimulator key={target} project={project} onCommit={setTarget} />
+      <KprSimulator price={target} />
     </section>
   );
 }
