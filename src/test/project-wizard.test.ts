@@ -31,8 +31,10 @@ describe("Project wizard navigation", () => {
   it("walks tabs in wizard order across steps", () => {
     expect(nextTab("risks")).toBe("rab");
     expect(nextTab("scenarios")).toBe("analysis");
-    expect(nextTab("timeline")).toBe("selling");
-    expect(nextTab("selling")).toBeNull();
+    expect(nextTab("timeline")).toBe("costs");
+    expect(nextTab("costs")).toBe("selling");
+    expect(nextTab("selling")).toBe("sold");
+    expect(nextTab("sold")).toBeNull();
     expect(previousTab("asset")).toBeNull();
     expect(previousTab("photos")).toBe("analysis");
   });
@@ -63,6 +65,14 @@ describe("Automatic step status", () => {
           askingPrice: price * 1_000_000,
         })),
       },
+      rab: project.rab.map((item) => ({ ...item, actual: item.volume * item.price })),
+      saleActual: {
+        listPrice: project.finance.sale,
+        listedDate: "2027-03-01",
+        soldPrice: project.finance.sale,
+        soldDate: "2027-04-01",
+        financing: "KPR BTN" as const,
+      },
       // Checklist pra-pembelian lengkap dengan jawaban terbaik, tanpa risiko kritis.
       prepurchase: {
         criteria: defaultCriteria,
@@ -90,7 +100,7 @@ describe("Automatic step status", () => {
     expect(sale?.status).toBe("waiting");
     expect(renovation?.checks.find((check) => check.id === "timeline")?.ok).toBe(false);
     expect(feasibility?.checks.find((check) => check.id === "profit")?.ok).toBe(true);
-    expect(sale?.checks.map((check) => check.id)).toEqual(["selling"]);
+    expect(sale?.checks.map((check) => check.id)).toEqual(["selling", "sold"]);
   });
 
   it("keeps later steps waiting while the analysis step is incomplete", () => {

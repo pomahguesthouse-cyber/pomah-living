@@ -1,3 +1,4 @@
+import { summarizeRabActuals } from "@/lib/actuals";
 import { evaluateSurvey } from "@/lib/prepurchase";
 import { calculateFlipping, rabTotal, type FlippingProject } from "@/lib/flipping";
 import { defaultPricing, minStrongComparables, priceRange } from "@/lib/pricing";
@@ -12,7 +13,9 @@ export const projectTabs = [
   { id: "analysis", label: "Biaya perolehan & pendanaan" },
   { id: "photos", label: "Foto & before-after" },
   { id: "timeline", label: "Timeline" },
+  { id: "costs", label: "Biaya aktual" },
   { id: "selling", label: "Biaya jual" },
+  { id: "sold", label: "Hasil penjualan" },
 ] as const;
 export type ProjectTab = (typeof projectTabs)[number]["id"];
 
@@ -33,14 +36,14 @@ export const wizardSteps = [
   {
     id: "renovation",
     title: "Renovasi",
-    detail: "Foto kondisi dan jadwal pelaksanaan pekerjaan",
-    tabs: ["photos", "timeline"],
+    detail: "Foto kondisi, jadwal pekerjaan dan biaya aktual terhadap RAB",
+    tabs: ["photos", "timeline", "costs"],
   },
   {
     id: "sale",
     title: "Penjualan",
-    detail: "Biaya jual, pemasaran dan serah terima",
-    tabs: ["selling"],
+    detail: "Biaya jual, harga terjual dan laba aktual vs estimasi",
+    tabs: ["selling", "sold"],
   },
 ] as const satisfies readonly {
   id: string;
@@ -228,6 +231,7 @@ function checksFor(step: WizardStepId, project: FlippingProject): StepCheck[] {
       ];
     case "renovation": {
       const undated = project.timeline.filter((item) => !item.date).length;
+      const actuals = summarizeRabActuals(project.rab);
       return [
         {
           id: "timeline",
@@ -235,6 +239,15 @@ function checksFor(step: WizardStepId, project: FlippingProject): StepCheck[] {
           ok: project.timeline.length > 0 && undated === 0,
           ...(undated ? { detail: `${undated} tahapan belum bertanggal` } : {}),
           tab: "timeline",
+        },
+        {
+          id: "actual-costs",
+          label: "Biaya aktual tiap pekerjaan RAB dicatat",
+          ok: actuals.items > 0 && actuals.recorded === actuals.items,
+          ...(actuals.items > actuals.recorded
+            ? { detail: `${actuals.items - actuals.recorded} dari ${actuals.items} belum dicatat` }
+            : {}),
+          tab: "costs",
         },
       ];
     }
@@ -245,6 +258,12 @@ function checksFor(step: WizardStepId, project: FlippingProject): StepCheck[] {
           label: "Biaya jual diisi",
           ok: finance.sellerFeeRate > 0 || finance.sellerTaxRate > 0 || finance.marketing > 0,
           tab: "selling",
+        },
+        {
+          id: "sold",
+          label: "Harga terjual dicatat",
+          ok: (project.saleActual?.soldPrice ?? 0) > 0,
+          tab: "sold",
         },
       ];
   }
