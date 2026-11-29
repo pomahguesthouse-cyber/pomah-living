@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { makeFlippingProject } from "@/lib/flipping";
 import { emptyComparable } from "@/lib/pricing";
+import { defaultCriteria } from "@/lib/prepurchase";
 import {
   evaluateStep,
   evaluateWizard,
@@ -61,6 +62,17 @@ describe("Automatic step status", () => {
           buildingArea: project.property.building,
           askingPrice: price * 1_000_000,
         })),
+      },
+      // Checklist pra-pembelian lengkap dengan jawaban terbaik, tanpa risiko kritis.
+      prepurchase: {
+        criteria: defaultCriteria,
+        answers: Object.fromEntries(
+          defaultCriteria.map((row) => [
+            row.id,
+            [...row.options].sort((a, b) => b.score - a.score)[0]!.label,
+          ]),
+        ),
+        notes: "",
       },
     };
   };

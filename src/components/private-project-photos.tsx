@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 const db = supabase as unknown as SupabaseClient;
 const bucket = db.storage.from("project-photos");
 type Stage = "before" | "progress" | "after";
-type Photo = {id:string; object_path:string; name:string; area:string; notes:string; created_at:string; url?:string};
+type Photo = {id:string; object_path:string; name:string; area:string; notes:string; created_at:string; url?:string|undefined};
 const labels = {before:"Foto survei",progress:"Foto progres renovasi",after:"Foto hasil akhir"};
 const areas = ["Fasad","Atap","Struktur","Dinding","Lantai","Plafon","Dapur","Kamar mandi","Listrik / plumbing","Lainnya"];
 export function PrivateProjectPhotos({projectId,userId,stage}:{projectId:string;userId:string;stage:Stage}) {
