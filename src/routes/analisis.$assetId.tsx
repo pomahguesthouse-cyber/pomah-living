@@ -243,11 +243,11 @@ function AssetAnalysisView({ property }: { property: AnalysisAsset }) {
           Pilih aset
         </Link>
         <ArrowRight className="size-3" />
-        <span className="text-foreground">Analisis aset</span>
+        <span className="text-foreground">Analisis cepat</span>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="eyebrow text-brand">Analisis aset</p>
+          <p className="eyebrow text-brand">Analisis cepat · langkah 1 dari 2</p>
           <h1 className="section-title mt-2">{property.name}</h1>
           <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
             <MapPin className="size-3.5" />
@@ -554,12 +554,13 @@ function AssetAnalysisView({ property }: { property: AnalysisAsset }) {
                 Langkah berikutnya
               </p>
               <h2 id="next-step-title" className="mt-1 text-base font-semibold">
-                Rencanakan proyek setelah menang lelang
+                Lanjut ke analisis lengkap
               </h2>
               <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                Angka di halaman ini adalah estimasi cepat untuk menentukan batas tawar. Halaman
-                proyek memakai harga beli, harga jual, dan RAB yang sama sebagai titik awal, lalu
-                merinci pajak, bunga pendanaan, biaya jual, timeline, dan risiko.
+                Angka di halaman ini adalah analisis cepat untuk menyaring aset dan memperkirakan
+                batas tawar. Analisis lengkap di halaman proyek memakai angka yang sama sebagai
+                titik awal, lalu menambahkan checklist survei, pembanding harga, RAB rinci, skenario
+                laba, pajak, dan pendanaan.
               </p>
               <Button asChild className="mt-4 h-11">
                 <Link to="/proyek/$id" params={{ id: property.id }}>
@@ -647,12 +648,12 @@ function CreateProjectFromAsset({
         Langkah berikutnya
       </p>
       <h2 id="create-project-title" className="mt-1 text-base font-semibold">
-        Jadikan proyek flipping Anda
+        Lanjut ke analisis lengkap
       </h2>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
-        Proyek baru tersimpan di akun Anda dengan harga menang, harga jual, dan anggaran renovasi
-        dari asumsi di atas. Di halaman proyek Anda bisa merinci pajak, bunga pendanaan, biaya jual,
-        RAB, timeline, dan risiko.
+        Proyek baru tersimpan di akun Anda dan membawa semua angka analisis cepat ini, termasuk
+        batas tawar dan pemeriksaan awal, sebagai pembanding. Di sana Anda melengkapi checklist
+        survei, pembanding harga, RAB rinci, skenario laba, pajak, dan pendanaan.
       </p>
       {!ready ? null : !session ? (
         <Button asChild className="mt-4 h-11">

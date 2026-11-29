@@ -30,6 +30,7 @@ import { ProjectPricing } from "@/components/project-pricing";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RenovationActuals, SaleActuals } from "@/components/project-actuals";
+import { QuickAnalysisSummary } from "@/components/quick-analysis-summary";
 import {
   FinanceEditor,
   RabEditor,
@@ -579,6 +580,7 @@ function ProjectPage() {
                     Periksa data properti dan harga limit pada ringkasan aset di atas. Tinjau harga
                     pasar dan dokumen awal sebelum menjadwalkan survei.
                   </p>
+                  <QuickAnalysisSummary project={project} />
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Button
                       type="button"

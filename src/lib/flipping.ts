@@ -1,6 +1,8 @@
 import { surveySchema } from "@/lib/prepurchase";
 import { z } from "zod";
 import { pricingSchema } from "@/lib/pricing";
+import { makeQuickAnalysis, quickAnalysisSchema } from "@/lib/quick-analysis";
+import type { SimulationValues } from "@/lib/simulation";
 import { formatTanggal } from "@/lib/format-date";
 import { getProperty } from "@/lib/properties";
 import {
@@ -175,6 +177,8 @@ export const flippingSchema = z.object({
   pricing: pricingSchema.optional(),
   // Hasil penjualan nyata; opsional agar proyek lama tetap terbaca.
   saleActual: saleActualSchema.optional(),
+  // Angka analisis cepat saat proyek dibuat, sebagai pembanding analisis lengkap.
+  quickAnalysis: quickAnalysisSchema.optional(),
 });
 export type FlippingProject = z.infer<typeof flippingSchema>;
 export type Finance = FlippingProject["finance"];
@@ -377,8 +381,20 @@ export function makeFlippingProject(id: string, name?: string, location?: string
   const purchase = asset?.initialValues.winningPrice ?? 300_000_000;
   const sale = asset?.initialValues.salePrice ?? 480_000_000;
   const roundTo = (value: number) => Math.round(value / 5_000_000) * 5_000_000;
+  // Demo memperlihatkan alur analisis cepat → analisis lengkap memakai angka rumah contoh.
+  const quickSource = demo ? (asset ?? getProperty("cibinong")) : undefined;
   return {
     version: 1,
+    ...(quickSource
+      ? {
+          quickAnalysis: makeQuickAnalysis(
+            quickSource.initialValues,
+            asset?.auctionLimit ?? 280_000_000,
+            quickSource.verification,
+            "2026-11-20",
+          ),
+        }
+      : {}),
     property: {
       name: name ?? asset?.name ?? (demo ? "Rumah Cibinong · proyek demo" : "Proyek rumah"),
       address:
@@ -488,11 +504,8 @@ export type AnalysisSnapshot = {
   legal?: string;
   source: string;
   verification: { occupancy: boolean; access: boolean; documents: boolean };
-  values: {
-    salePrice: number;
-    winningPrice: number;
-    renovationCosts: number;
-  };
+  values: Pick<SimulationValues, "salePrice" | "winningPrice" | "renovationCosts"> &
+    Partial<SimulationValues>;
 };
 
 /**
@@ -507,6 +520,7 @@ export function makeProjectFromAnalysis(snapshot: AnalysisSnapshot): FlippingPro
   return {
     ...base,
     ...(snapshot.listingSlug ? { origin: { listingSlug: snapshot.listingSlug } } : {}),
+    quickAnalysis: makeQuickAnalysis(snapshot.values, snapshot.auctionLimit, snapshot.verification),
     property: {
       ...base.property,
       name: snapshot.name,
