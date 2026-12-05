@@ -330,7 +330,7 @@ function Index() {
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
               <Link
                 to={to}
-                {...(to === "/proyek/$id" ? { params: { id: "demo" }, search } : {})}
+                {...(to === "/proyek/$id" ? { params: { id: "sawangan" }, search } : {})}
                 className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-brand hover:underline"
               >
                 {action} <ArrowRight className="size-4" aria-hidden="true" />

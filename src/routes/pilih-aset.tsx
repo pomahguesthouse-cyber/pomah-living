@@ -189,7 +189,7 @@ function SelectAsset() {
           jalan, air bersih, keunggulan lokasi, dan risiko. Bisa diisi langsung dari HP saat survei.
         </p>
         <Button asChild className="mt-4">
-          <Link to="/proyek/$id" params={{ id: "demo" }} search={{ tab: "asset" }}>
+          <Link to="/proyek/$id" params={{ id: "sawangan" }} search={{ tab: "asset" }}>
             Lihat checklist di proyek demo <ArrowRight />
           </Link>
         </Button>
@@ -241,7 +241,7 @@ function SelectAsset() {
             </p>
           </div>
           <Button asChild>
-            <Link to="/proyek/$id" params={{ id: "demo" }}>
+            <Link to="/proyek/$id" params={{ id: "sawangan" }}>
               Buka proyek demo <ArrowRight />
             </Link>
           </Button>
