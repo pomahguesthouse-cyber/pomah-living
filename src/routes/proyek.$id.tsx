@@ -131,7 +131,7 @@ export const Route = createFileRoute("/proyek/$id")({
     <div className="page-container py-12">
       <h1 className="text-xl font-semibold">Proyek tidak ditemukan</h1>
       <Button asChild className="mt-5">
-        <Link to="/proyek/$id" params={{ id: "demo" }}>
+        <Link to="/proyek/$id" params={{ id: "sawangan" }}>
           Buka proyek demo
         </Link>
       </Button>
@@ -252,7 +252,7 @@ function ProjectPage() {
             <Link to="/auth">Masuk</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link to="/proyek/$id" params={{ id: "demo" }}>
+            <Link to="/proyek/$id" params={{ id: "sawangan" }}>
               Jelajahi demo
             </Link>
           </Button>
